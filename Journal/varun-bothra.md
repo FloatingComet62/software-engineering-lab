@@ -11,3 +11,7 @@ The source links show where the code came from.
 ### 2026-08-21 to 2026-08-27
 
 - Add the project proposal, license, and original journal structure. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/cbd5b84940e6936cef5302fe1da740bbb3ed015f>)
+
+### 2026-08-28 to 2026-09-03
+
+- Import the initial authentication and sockets journal notes. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/0f1006a02c9baaffba8ff5b66c5544406bd448e3>)
