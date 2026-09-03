@@ -12,3 +12,7 @@ The source links show where the code came from.
 
 - Start from the original Bun and Next.js project scaffold. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/353a77098a55efdb1bef4c219ff2acabc001c9d0>)
 - Organize the backend starter under code. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/cbd5b84940e6936cef5302fe1da740bbb3ed015f>)
+
+### 2026-08-28 to 2026-09-03
+
+- Add lobby records, rules, routes, and the event bus. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/be091d2fac0396fdef0302f1fffd102266530d68>)
