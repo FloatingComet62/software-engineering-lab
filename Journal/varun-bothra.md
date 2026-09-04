@@ -16,3 +16,7 @@ The source links show where the code came from.
 
 - Import the initial authentication and sockets journal notes. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/0f1006a02c9baaffba8ff5b66c5544406bd448e3>)
 - Add the SQLite lobby and race schema. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/be091d2fac0396fdef0302f1fffd102266530d68>)
+
+### 2026-09-04 to 2026-09-10
+
+- Implement race scoring, prompts, results queries, and scoring tests. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/be091d2fac0396fdef0302f1fffd102266530d68>)
