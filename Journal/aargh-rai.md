@@ -16,3 +16,7 @@ The source links show where the code came from.
 ### 2026-08-28 to 2026-09-03
 
 - Add lobby records, rules, routes, and the event bus. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/be091d2fac0396fdef0302f1fffd102266530d68>)
+
+### 2026-09-04 to 2026-09-10
+
+- Connect the race manager and Socket.IO server. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/be091d2fac0396fdef0302f1fffd102266530d68>)
