@@ -15,3 +15,7 @@ The source links show where the code came from.
 ### 2026-08-28 to 2026-09-03
 
 - Add auth migration, configuration, request errors, and session helpers. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/be091d2fac0396fdef0302f1fffd102266530d68>)
+
+### 2026-09-04 to 2026-09-10
+
+- Document the REST and socket contract and configure backend tooling. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/be091d2fac0396fdef0302f1fffd102266530d68>)
