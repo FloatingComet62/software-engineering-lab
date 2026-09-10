@@ -20,3 +20,4 @@ The source links show where the code came from.
 ### 2026-09-04 to 2026-09-10
 
 - Connect the race manager and Socket.IO server. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/be091d2fac0396fdef0302f1fffd102266530d68>)
+- Add backend migration commands and development shell tooling. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/c17b7bb9211efd864ff3a2c966ee60107b9fb4c8>)
