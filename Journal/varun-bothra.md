@@ -20,3 +20,7 @@ The source links show where the code came from.
 ### 2026-09-04 to 2026-09-10
 
 - Implement race scoring, prompts, results queries, and scoring tests. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/be091d2fac0396fdef0302f1fffd102266530d68>)
+
+### 2026-09-11 to 2026-09-17
+
+- Persist profile data and expose the profile API. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/437f7ce9def6b1eb09320434397f3caf361ee08b>)
