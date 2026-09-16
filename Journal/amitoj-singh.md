@@ -11,3 +11,7 @@ The source links show where the code came from.
 ### 2026-08-21 to 2026-08-27
 
 - Organize the Next.js starter and frontend assets. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/cbd5b84940e6936cef5302fe1da740bbb3ed015f>)
+
+### 2026-09-11 to 2026-09-17
+
+- Add the first lobby room, landing, and profile screens. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/437f7ce9def6b1eb09320434397f3caf361ee08b>)
