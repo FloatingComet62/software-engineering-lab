@@ -23,3 +23,7 @@ The source links show where the code came from.
 ### 2026-09-11 to 2026-09-17
 
 - Add the browser API and Socket.IO clients. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/437f7ce9def6b1eb09320434397f3caf361ee08b>)
+
+### 2026-09-18 to 2026-09-24
+
+- Bring the login route into the merged frontend. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/a4f992d35e6219745e2e19e73448b1ddb34a19f7>)
