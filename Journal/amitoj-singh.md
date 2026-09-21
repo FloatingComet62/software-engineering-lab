@@ -15,3 +15,7 @@ The source links show where the code came from.
 ### 2026-09-11 to 2026-09-17
 
 - Add the first lobby room, landing, and profile screens. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/437f7ce9def6b1eb09320434397f3caf361ee08b>)
+
+### 2026-09-18 to 2026-09-24
+
+- Merge the focused typing layout and color treatment. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/a4f992d35e6219745e2e19e73448b1ddb34a19f7>)
