@@ -27,3 +27,7 @@ The source links show where the code came from.
 ### 2026-09-18 to 2026-09-24
 
 - Bring the login route into the merged frontend. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/a4f992d35e6219745e2e19e73448b1ddb34a19f7>)
+
+### 2026-09-25 to 2026-10-01
+
+- Define client race events and socket handling. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/fd282b2b470f948cde8c3081090717bd68927448>)
