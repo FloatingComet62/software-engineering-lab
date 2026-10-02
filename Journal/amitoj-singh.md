@@ -23,3 +23,7 @@ The source links show where the code came from.
 ### 2026-09-25 to 2026-10-01
 
 - Refine the solo typing interface with a minimal dark theme. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/9fc5112b34473d5973795f1a1cb52f69125850ab>)
+
+### 2026-10-02 to 2026-10-08
+
+- Build multiplayer entry, room controls, and race views. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/fd282b2b470f948cde8c3081090717bd68927448>)
