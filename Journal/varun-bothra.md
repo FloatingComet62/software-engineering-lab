@@ -24,3 +24,7 @@ The source links show where the code came from.
 ### 2026-09-11 to 2026-09-17
 
 - Persist profile data and expose the profile API. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/437f7ce9def6b1eb09320434397f3caf361ee08b>)
+
+### 2026-10-02 to 2026-10-08
+
+- Document the multiplayer design and add a smoke test. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/fd282b2b470f948cde8c3081090717bd68927448>)
