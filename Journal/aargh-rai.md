@@ -25,3 +25,7 @@ The source links show where the code came from.
 ### 2026-09-25 to 2026-10-01
 
 - Extend race flow and tests for live play and rematches. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/fd282b2b470f948cde8c3081090717bd68927448>)
+
+### 2026-10-02 to 2026-10-08
+
+- Apply rating updates when the race manager records a finish. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/23a400a6a84c70bc7f6283d668b608ac0a96bd36>)
