@@ -29,3 +29,7 @@ The source links show where the code came from.
 
 - Document the multiplayer design and add a smoke test. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/fd282b2b470f948cde8c3081090717bd68927448>)
 - Implement Elo-style rating storage and cover it with tests. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/23a400a6a84c70bc7f6283d668b608ac0a96bd36>)
+
+### 2026-10-09 to 2026-10-15
+
+- Document Typing Rating and check it in the race smoke test. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/23a400a6a84c70bc7f6283d668b608ac0a96bd36>)
