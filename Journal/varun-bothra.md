@@ -33,3 +33,7 @@ The source links show where the code came from.
 ### 2026-10-09 to 2026-10-15
 
 - Document Typing Rating and check it in the race smoke test. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/23a400a6a84c70bc7f6283d668b608ac0a96bd36>)
+
+### 2026-10-16 to 2026-10-22
+
+- Add a persistent light and dark theme toggle. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/bf2ee3dc62f3586c1252f7e4e7de7fc11fe80c05>)
