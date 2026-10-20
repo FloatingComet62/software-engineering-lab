@@ -35,3 +35,7 @@ The source links show where the code came from.
 ### 2026-10-09 to 2026-10-15
 
 - Expose rating-aware profile and socket payloads. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/23a400a6a84c70bc7f6283d668b608ac0a96bd36>)
+
+### 2026-10-16 to 2026-10-22
+
+- Configure auth storage and origins for deployment. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/74e50fcc215f0eca7f60163050526693420eb64f>)
