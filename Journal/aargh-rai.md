@@ -29,3 +29,7 @@ The source links show where the code came from.
 ### 2026-10-02 to 2026-10-08
 
 - Apply rating updates when the race manager records a finish. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/23a400a6a84c70bc7f6283d668b608ac0a96bd36>)
+
+### 2026-10-23 to 2026-10-29
+
+- Add the backend container and initial Compose setup. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/74e50fcc215f0eca7f60163050526693420eb64f>)
