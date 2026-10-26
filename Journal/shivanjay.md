@@ -39,3 +39,7 @@ The source links show where the code came from.
 ### 2026-10-16 to 2026-10-22
 
 - Configure auth storage and origins for deployment. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/74e50fcc215f0eca7f60163050526693420eb64f>)
+
+### 2026-10-23 to 2026-10-29
+
+- Point browser API and auth clients to the same origin. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/f9dbf115b412618bfad067d96c288ba341db4368>)
