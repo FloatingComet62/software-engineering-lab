@@ -31,3 +31,7 @@ The source links show where the code came from.
 ### 2026-10-09 to 2026-10-15
 
 - Show ranked results and ratings in multiplayer and profile screens. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/23a400a6a84c70bc7f6283d668b608ac0a96bd36>)
+
+### 2026-10-30 to 2026-11-05
+
+- Package Next.js as a standalone frontend container. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/f9dbf115b412618bfad067d96c288ba341db4368>)
