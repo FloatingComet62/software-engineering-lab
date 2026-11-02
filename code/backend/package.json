@@ -5,7 +5,8 @@
     "start": "bun run src/index.ts",
     "test": "bun test",
     "typecheck": "bunx tsc --noEmit",
-    "auth:migrate": "bun run src/scripts/migrate-auth.ts"
+    "auth:migrate": "bun run src/scripts/migrate-auth.ts",
+    "seed": "bun run src/scripts/seed.ts"
   },
   "dependencies": {
     "@socket.io/bun-engine": "^0.1.2",

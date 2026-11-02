@@ -37,3 +37,7 @@ The source links show where the code came from.
 ### 2026-10-16 to 2026-10-22
 
 - Add a persistent light and dark theme toggle. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/bf2ee3dc62f3586c1252f7e4e7de7fc11fe80c05>)
+
+### 2026-10-30 to 2026-11-05
+
+- Add demo accounts and generated race data. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/f9dbf115b412618bfad067d96c288ba341db4368>)
