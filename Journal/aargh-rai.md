@@ -33,3 +33,7 @@ The source links show where the code came from.
 ### 2026-10-23 to 2026-10-29
 
 - Add the backend container and initial Compose setup. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/74e50fcc215f0eca7f60163050526693420eb64f>)
+
+### 2026-10-30 to 2026-11-05
+
+- Route HTTP and Socket.IO through Caddy and persist database files. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/f9dbf115b412618bfad067d96c288ba341db4368>)

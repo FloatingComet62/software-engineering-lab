@@ -1,0 +1,5 @@
+:5832 {
+	@backend path /api/* /socket.io/*
+	reverse_proxy @backend backend:8080
+	reverse_proxy frontend:3000
+}
