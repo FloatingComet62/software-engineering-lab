@@ -1,3 +1,4 @@
+import { db } from "../db";
 import { bus } from "../lib/bus";
 import { config } from "../lib/config";
 import { ApiError } from "../lib/errors";
@@ -142,6 +143,27 @@ export function createLobby(
 
   return getSnapshot(lobby.id);
 }
+
+/** Reserves both seats before either player is sent to the lobby. */
+export const createMatchLobby = db.transaction(
+  (host: SessionUser, opponent: SessionUser): string => {
+    const lobby = createLobby(host, {
+      name: "Ranked match",
+      visibility: "private",
+      maxPlayers: 2,
+      rated: true,
+      promptLength: "short",
+    });
+    repo.upsertMember({
+      lobbyId: lobby.id,
+      userId: opponent.id,
+      displayName: opponent.name,
+      image: opponent.image,
+      role: "player",
+    });
+    return lobby.id;
+  },
+);
 
 /* -------------------------------------------------------------------- read */
 

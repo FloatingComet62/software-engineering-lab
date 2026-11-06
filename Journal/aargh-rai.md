@@ -37,3 +37,7 @@ The source links show where the code came from.
 ### 2026-10-30 to 2026-11-05
 
 - Route HTTP and Socket.IO through Caddy and persist database files. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/f9dbf115b412618bfad067d96c288ba341db4368>)
+
+### 2026-11-06 to 2026-11-12
+
+- Add the rating-based matchmaking queue and unit tests. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/c7ac58c16943d74d14cfb02e93a0f1213128233c>)
