@@ -17,7 +17,6 @@ export default function Home() {
   const [started, setStarted] = useState<number | null>(null);
   const [elapsed, setElapsed] = useState(0);
   const [focused, setFocused] = useState(false);
-  const [theme, setTheme] = useState("graphite");
   const input = useRef<HTMLTextAreaElement>(null);
   const text = passages[round % passages.length];
   const finished =
@@ -50,28 +49,7 @@ export default function Home() {
   }
 
   return (
-    <div className={`typing-app theme-${theme}`}>
-      <header className="site-header">
-        <Link href="/" className="brand">
-          <span className="brand-icon">⌘</span>
-          <span>
-            i see i type<span className="brand-dot">.</span>
-          </span>
-        </Link>
-        <nav aria-label="Main navigation">
-          <span className="nav-active">⌨ &nbsp; practice</span>
-          <Link href="/multiplayer">multiplayer</Link>
-          <Link href="/profile">↗ &nbsp; your progress</Link>
-        </nav>
-        <Link
-          className="profile-link"
-          href="/profile"
-          aria-label="Your profile"
-        >
-          ☺
-        </Link>
-      </header>
-
+    <>
       <main className="practice-main">
         <div className="eyebrow">
           <span /> A LITTLE FOCUS. A LITTLE FLOW.
@@ -84,41 +62,45 @@ export default function Home() {
         </p>
 
         <div className="test-toolbar">
-          <div className="mode-switch">
+          <fieldset className="mode-switch">
+            <legend className="sr-only">Practice mode</legend>
             <button
               type="button"
-              className={mode === "time" ? "selected" : ""}
+              aria-pressed={mode === "time"}
               onClick={() => reset("time")}
             >
-              ◷ &nbsp; time
+              Time
             </button>
             <button
               type="button"
-              className={mode === "words" ? "selected" : ""}
+              aria-pressed={mode === "words"}
               onClick={() => reset("words")}
             >
-              ≡ &nbsp; words
+              Words
             </button>
+          </fieldset>
+          <span className="toolbar-divider" aria-hidden="true" />
+          <div className="toolbar-options">
+            {mode === "time" ? (
+              <fieldset className="durations">
+                <legend className="sr-only">Test duration</legend>
+                {[15, 30, 60, 120].map((seconds) => (
+                  <button
+                    type="button"
+                    key={seconds}
+                    aria-label={`${seconds} seconds`}
+                    aria-pressed={duration === seconds}
+                    onClick={() => reset(mode, seconds)}
+                  >
+                    {seconds}
+                  </button>
+                ))}
+              </fieldset>
+            ) : (
+              <span className="word-count">{text.split(" ").length} words</span>
+            )}
           </div>
-          <span className="toolbar-divider" />
-          {mode === "time" ? (
-            <div className="durations">
-              {[15, 30, 60, 120].map((seconds) => (
-                <button
-                  type="button"
-                  key={seconds}
-                  aria-pressed={duration === seconds}
-                  className={duration === seconds ? "selected" : ""}
-                  onClick={() => reset(mode, seconds)}
-                >
-                  {seconds}
-                </button>
-              ))}
-            </div>
-          ) : (
-            <span className="word-count">{text.split(" ").length} words</span>
-          )}
-          <span className="language">◎ &nbsp; english</span>
+          <span className="language">English</span>
         </div>
 
         <section
@@ -230,7 +212,7 @@ export default function Home() {
           </div>
         </div>
         <p className="mp-solo-invite">
-          <Link href="/multiplayer">Race with friends ↗</Link>
+          <Link href="/multiplayer">Race with friends</Link>
         </p>
         <p className="keyboard-hint">
           <kbd>esc</kbd> restart test <span>·</span> take a breath, then take
@@ -240,23 +222,10 @@ export default function Home() {
 
       <footer className="site-footer">
         <span>Made for the love of the little clicks.</span>
-        <div className="theme-picker">
-          <span>make it yours</span>
-          {["graphite", "lavender", "sage", "peach"].map((color) => (
-            <button
-              key={color}
-              type="button"
-              className={`swatch swatch-${color} ${theme === color ? "active" : ""}`}
-              aria-label={`${color} theme`}
-              aria-pressed={theme === color}
-              onClick={() => setTheme(color)}
-            />
-          ))}
-        </div>
         <span className="footer-note">
           less noise. more flow. <span>✳</span>
         </span>
       </footer>
-    </div>
+    </>
   );
 }
