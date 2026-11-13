@@ -47,3 +47,7 @@ The source links show where the code came from.
 ### 2026-11-06 to 2026-11-12
 
 - Connect matchmaking to the Socket.IO and client event contracts. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/c7ac58c16943d74d14cfb02e93a0f1213128233c>)
+
+### 2026-11-13 to 2026-11-19
+
+- Share login and signup form behavior across both routes. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/c7ac58c16943d74d14cfb02e93a0f1213128233c>)
