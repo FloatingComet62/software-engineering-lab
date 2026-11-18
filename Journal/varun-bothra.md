@@ -45,3 +45,7 @@ The source links show where the code came from.
 ### 2026-11-06 to 2026-11-12
 
 - Introduce shared appearance preferences and theme controls. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/c7ac58c16943d74d14cfb02e93a0f1213128233c>)
+
+### 2026-11-13 to 2026-11-19
+
+- Update profiles and add the progress and standings screens. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/c7ac58c16943d74d14cfb02e93a0f1213128233c>)
