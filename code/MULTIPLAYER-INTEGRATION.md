@@ -254,6 +254,8 @@ function emit<T>(event: string, payload: unknown): Promise<T> {
 
 | Event | Payload | Ack data | Notes |
 | --- | --- | --- | --- |
+| `matchmaking:join` | `null` | `{ lobbyId: string \| null }` | Join the ranked queue. `null` means wait for `matchmaking:matched`. |
+| `matchmaking:cancel` | `null` | `{ lobbyId: string \| null }` | Cancel a search. A lobby ID means the match was already made. |
 | `lobby:join` | `{ lobbyId }` | `{ snapshot, race }` | Enters the room **and** joins the lobby. Idempotent. `race` is non-null if one is already in flight. |
 | `lobby:leave` | `{ lobbyId }` | `{ left: true }` | |
 | `lobby:ready` | `{ lobbyId, ready }` | `{ snapshot }` | Players only |
@@ -269,6 +271,7 @@ function emit<T>(event: string, payload: unknown): Promise<T> {
 
 | Event | Payload | What to do |
 | --- | --- | --- |
+| `matchmaking:matched` | `{ lobbyId }` | Open the matched lobby, which already has both players as members. |
 | `lobby:state` | `LobbySnapshot` | **Replace** local lobby state. Never merge. |
 | `lobby:event` | `{ type, userId, displayName, ... }` | Toasts only: `member_joined`, `member_left`, `member_kicked`, `host_changed`, `promoted_to_player` |
 | `lobby:closed` | `{ lobbyId, reason }` | The lobby is gone — navigate out |
@@ -279,6 +282,12 @@ function emit<T>(event: string, payload: unknown): Promise<T> {
 | `race:player_finished` | `RaceFinishSummary & { raceId }` | "Alice finished 1st" |
 | `race:finished` | see below | Results screen |
 | `race:sync` | `RaceSync` | Full state after a reconnect |
+
+Matchmaking picks the closest waiting player within 100 Typing Rating points.
+The longer-waiting player takes priority when the gaps are equal. A search
+belongs to one authenticated socket per account and is removed on disconnect.
+Both players enter the same private, rated lobby with two player slots and use
+the standard ready and start controls.
 
 ```ts
 type RaceCountdown = {

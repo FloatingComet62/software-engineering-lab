@@ -21,7 +21,7 @@ different K factor. The leaderboard lists the top 50 established accounts.
 Tiers: Bronze below 1000, Silver 1000, Gold 1200, Platinum 1400, Diamond 1600,
 Master 1800. These are product labels, not calibrated WPM skill percentiles.
 
-Private ranked rooms permit friend challenges, but repeated-opponent farming
-and collusion remain possible. This is a first competitive rating system,
-not a tournament-grade anti-cheat system. Public matchmaking and abuse review
-would be necessary before attaching prizes or other stakes to it.
+Matchmaking pairs players within 100 rating points. Private ranked rooms
+permit friend challenges, but repeated-opponent farming and collusion remain
+possible. Abuse review would be necessary before attaching prizes or other
+stakes to the rating.
