@@ -42,8 +42,29 @@ has exactly one authority.
 | `MIN_PLAYERS_TO_START` | `2` | Set to `1` to test a race solo |
 | `BETTER_AUTH_SECRET` | generated | Set a real 32+ char secret outside local dev |
 
+## Google sign-in
+
+Create a Google OAuth client of type **Web application**. For local development, register `http://localhost:8787/api/auth/callback/google` as an authorized redirect URI. Set the following in the backend environment or its ignored `.env` file, then restart the backend.
+
+```dotenv
+BETTER_AUTH_URL=http://localhost:8787
+FRONTEND_URL=http://localhost:3000
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+```
+
+For Docker Compose, supply the Google credentials to Compose and register `${PUBLIC_URL}/api/auth/callback/google` (by default `http://localhost:5832/api/auth/callback/google`). Login and signup enable the Google button when the backend has both credentials. [Better Auth Google setup](https://better-auth.com/docs/authentication/google)
+
 ## Frontend integration
 
 See [`../MULTIPLAYER-INTEGRATION.md`](../MULTIPLAYER-INTEGRATION.md) for the
 full REST + socket contract, including the rule that no mistake information is
 broadcast during a race.
+
+## Daily challenge
+
+- `GET /api/daily` returns today's UTC leaderboard and the signed-in user's time, if they have one.
+- `POST /api/daily/start` starts an authenticated run and returns its attempt ID, passage, and expiration.
+- `POST /api/daily/finish` takes the attempt ID and typed passage. The server checks the passage and calculates the time and WPM. Repeating a successful submission returns the saved result.
+
+A player can restart before completing a run. Only their first completed run appears on that day's board. Daily results are stored in the app database and do not affect multiplayer rating.

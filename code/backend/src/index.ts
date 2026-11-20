@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
-import { auth } from "./auth";
+import { auth, googleSignInEnabled } from "./auth";
+import { dailyRoutes } from "./daily/routes";
 import { config } from "./lib/config";
 import { onError } from "./lib/errors";
 import { lobbyRoutes } from "./lobby/routes";
@@ -42,7 +43,10 @@ app.use("*", async (c, next) => {
   await next();
 });
 
+app.get("/api/sign-in-options", (c) => c.json({ google: googleSignInEnabled }));
+
 app.route("/api/lobbies", lobbyRoutes);
+app.route("/api/daily", dailyRoutes);
 app.route("/api/races", raceRoutes);
 app.route("/api/profile", profileRoutes);
 

@@ -35,6 +35,8 @@ services:
       MIN_PLAYERS_TO_START: 2
       SEEDING: "true"
       BETTER_AUTH_SECRET: "${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET in the environment}"
+      GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}"
+      GOOGLE_CLIENT_SECRET: "${GOOGLE_CLIENT_SECRET:-}"
       BETTER_AUTH_URL: "${PUBLIC_URL:-http://localhost:5832}"
     volumes:
       - backend_data:/usr/src/app/data
