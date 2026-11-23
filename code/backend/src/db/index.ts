@@ -86,6 +86,24 @@ CREATE TABLE IF NOT EXISTS race_result (
 CREATE UNIQUE INDEX IF NOT EXISTS idx_result_race_user ON race_result (race_id, user_id);
 CREATE INDEX IF NOT EXISTS idx_result_user           ON race_result (user_id, created_at DESC);
 
+CREATE TABLE IF NOT EXISTS daily_attempt (
+  day          TEXT NOT NULL,
+  user_id      TEXT NOT NULL,
+  display_name TEXT NOT NULL,
+  attempt_id   TEXT NOT NULL,
+  prompt       TEXT NOT NULL,
+  started_at   INTEGER NOT NULL,
+  duration_ms  INTEGER,
+  PRIMARY KEY (day, user_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_daily_board
+  ON daily_attempt (day, duration_ms, started_at, attempt_id)
+  WHERE duration_ms IS NOT NULL;
+
+CREATE INDEX IF NOT EXISTS idx_daily_personal
+  ON daily_attempt (user_id, day) WHERE duration_ms IS NOT NULL;
+
 CREATE TABLE IF NOT EXISTS profile (
   user_id    TEXT PRIMARY KEY,
   name       TEXT NOT NULL,
