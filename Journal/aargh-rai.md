@@ -45,3 +45,7 @@ The source links show where the code came from.
 ### 2026-11-13 to 2026-11-19
 
 - Cover matchmaking opt-in, cancellation, and room pairing in smoke tests. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/c7ac58c16943d74d14cfb02e93a0f1213128233c>)
+
+### 2026-11-20 to 2026-11-26
+
+- Expose public room discovery and rating history in the API. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/517678efbd4729fab55b252d88a05c8edd19c5e5>)

@@ -118,14 +118,17 @@ export type CreateLobbyInput = {
   promptLength?: unknown;
 };
 
-export function createLobby(
+export const createLobby = db.transaction((
   user: SessionUser,
   input: CreateLobbyInput,
-): LobbySnapshot {
+): LobbySnapshot => {
+  const suffix = "'s room";
+  const hostName = user.name.trim().replace(/\s+/g, " ")
+    .slice(0, NAME_MAX - suffix.length).trimEnd();
   const lobby = repo.insertLobby({
     id: crypto.randomUUID(),
     code: repo.generateUniqueCode(),
-    name: validateName(input.name, `${user.name}'s lobby`),
+    name: validateName(input.name, hostName ? hostName + suffix : "Typing room"),
     hostId: user.id,
     visibility: validateVisibility(input.visibility),
     maxPlayers: validateMaxPlayers(input.maxPlayers),
@@ -142,7 +145,7 @@ export function createLobby(
   });
 
   return getSnapshot(lobby.id);
-}
+});
 
 /** Reserves both seats before either player is sent to the lobby. */
 export const createMatchLobby = db.transaction(
@@ -184,8 +187,14 @@ export type ListLobbiesQuery = {
 };
 
 export function listLobbies(query: ListLobbiesQuery) {
-  const limit = Math.min(Math.max(Number(query.limit) || 20, 1), 50);
-  const offset = Math.max(Number(query.offset) || 0, 0);
+  const requestedLimit = Number(query.limit);
+  const requestedOffset = Number(query.offset);
+  const limit = Number.isSafeInteger(requestedLimit) && requestedLimit > 0
+    ? Math.min(requestedLimit, 50)
+    : 20;
+  const offset = Number.isSafeInteger(requestedOffset) && requestedOffset >= 0
+    ? requestedOffset
+    : 0;
 
   const status =
     query.status && query.status !== "any"

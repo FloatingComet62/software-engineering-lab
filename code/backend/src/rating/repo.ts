@@ -20,6 +20,7 @@ db.exec(`
     created_at INTEGER NOT NULL,
     PRIMARY KEY (race_id, user_id)
   );
+  CREATE INDEX IF NOT EXISTS idx_rating_change_user_time ON rating_change(user_id, created_at DESC);
   CREATE INDEX IF NOT EXISTS idx_typing_rating_board ON typing_rating(rating DESC);
 `);
 type RatingRow = {
@@ -29,10 +30,7 @@ type RatingRow = {
 	races: number;
 	wins: number;
 };
-export function getRating(userId: string) {
-	const row = db
-		.query<RatingRow, [string]>("SELECT * FROM typing_rating WHERE user_id = ?")
-		.get(userId);
+function ratingSummary(row: RatingRow | null) {
 	const rating = row?.rating ?? 1000;
 	const races = row?.races ?? 0;
 	return {
@@ -43,6 +41,19 @@ export function getRating(userId: string) {
 		provisional: races < 10,
 		placementRemaining: Math.max(0, 10 - races),
 	};
+}
+export function getRating(userId: string) {
+	const row = db
+		.query<RatingRow, [string]>("SELECT * FROM typing_rating WHERE user_id = ?")
+		.get(userId);
+	return ratingSummary(row);
+}
+
+export function recentRatingChanges(userId: string) {
+  return db.query<{ raceId: string; date: number; rating: number; change: number }, [string]>(
+    `SELECT race_id AS raceId, created_at AS date, rating_after AS rating, change
+     FROM rating_change WHERE user_id = ? ORDER BY created_at DESC, rowid DESC LIMIT 10`,
+  ).all(userId);
 }
 /** Ledger and ratings commit together; retries cannot apply a race twice. */
 export const applyRatings = db.transaction(
@@ -112,7 +123,7 @@ export function leaderboard() {
 			rank: index + 1,
 			userId: row.user_id,
 			name: row.display_name,
-			...getRating(row.user_id),
+			...ratingSummary(row),
 		}));
 }
 
