@@ -55,3 +55,7 @@ The source links show where the code came from.
 ### 2026-11-20 to 2026-11-26
 
 - Configure Google sign-in and expose provider availability. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/517678efbd4729fab55b252d88a05c8edd19c5e5>)
+
+### 2026-11-27 to 2026-12-03
+
+- Connect conditional Google sign-in to login and signup. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/358da54a1bbb061e39bbd575ed2382a586e6047a>)
