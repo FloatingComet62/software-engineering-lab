@@ -43,3 +43,7 @@ The source links show where the code came from.
 ### 2026-11-13 to 2026-11-19
 
 - Add matchmaking entry and update lobby controls. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/c7ac58c16943d74d14cfb02e93a0f1213128233c>)
+
+### 2026-11-27 to 2026-12-03
+
+- Add the shared typing surface and keyboard shortcuts. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/c844158adc30dbe373d7e86f23ab81c02367949f>)
