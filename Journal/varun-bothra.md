@@ -53,3 +53,7 @@ The source links show where the code came from.
 ### 2026-11-20 to 2026-11-26
 
 - Implement daily challenge scoring, validation, and storage. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/517678efbd4729fab55b252d88a05c8edd19c5e5>)
+
+### 2026-11-27 to 2026-12-03
+
+- Add pace charts and the replay view for solo practice. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/c844158adc30dbe373d7e86f23ab81c02367949f>)
