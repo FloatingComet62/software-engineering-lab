@@ -47,3 +47,4 @@ The source links show where the code came from.
 ### 2026-11-27 to 2026-12-03
 
 - Add the shared typing surface and keyboard shortcuts. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/c844158adc30dbe373d7e86f23ab81c02367949f>)
+- Build the daily challenge and UTC standings screen. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/c844158adc30dbe373d7e86f23ab81c02367949f>)
