@@ -59,3 +59,4 @@ The source links show where the code came from.
 ### 2026-11-27 to 2026-12-03
 
 - Connect conditional Google sign-in to login and signup. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/358da54a1bbb061e39bbd575ed2382a586e6047a>)
+- Update authenticated profile and public room API calls. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/0db658c1a5414c2e8633e6024fcd1de00d8674b3>)
