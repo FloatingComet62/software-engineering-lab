@@ -49,3 +49,7 @@ The source links show where the code came from.
 ### 2026-11-20 to 2026-11-26
 
 - Expose public room discovery and rating history in the API. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/517678efbd4729fab55b252d88a05c8edd19c5e5>)
+
+### 2026-11-27 to 2026-12-03
+
+- Align the multiplayer smoke test with the room and results flow. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/0db658c1a5414c2e8633e6024fcd1de00d8674b3>)
