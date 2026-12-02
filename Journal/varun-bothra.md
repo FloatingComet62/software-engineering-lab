@@ -57,3 +57,4 @@ The source links show where the code came from.
 ### 2026-11-27 to 2026-12-03
 
 - Add pace charts and the replay view for solo practice. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/c844158adc30dbe373d7e86f23ab81c02367949f>)
+- Update profile history and rating standings. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/0db658c1a5414c2e8633e6024fcd1de00d8674b3>)

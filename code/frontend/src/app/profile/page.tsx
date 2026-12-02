@@ -1,6 +1,8 @@
 "use client";
 
+import { UserRound } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
 import {
   accents,
   setAccent,
@@ -14,10 +16,32 @@ export default function ProfilePage() {
   const { data: session, isPending, error } = authClient.useSession();
   const appearance = useAppearance();
   const accent = useAccent();
+  const [signingOut, setSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState("");
+
+  async function signOut() {
+    setSigningOut(true);
+    setSignOutError("");
+    try {
+      const response = await authClient.signOut();
+      if (response.error) setSignOutError("Could not sign out. Try again.");
+    } catch {
+      setSignOutError("Could not sign out. Try again.");
+    } finally {
+      setSigningOut(false);
+    }
+  }
 
   return (
     <main className="mp-room account-main">
-      <h1>Profile</h1>
+      <div className="race-heading">
+        <p className="pit-label">
+          <UserRound size={16} /> YOUR ACCOUNT
+        </p>
+        <h1>
+          Profile<span>.</span>
+        </h1>
+      </div>
       <section
         className="mp-panel profile-panel"
         aria-labelledby="account-title"
@@ -26,16 +50,33 @@ export default function ProfilePage() {
         {isPending ? (
           <output className="intro">Loading your account…</output>
         ) : session ? (
-          <dl className="profile-details">
-            <div>
-              <dt>Name</dt>
-              <dd>{session.user.name}</dd>
+          <>
+            <dl className="profile-details">
+              <div>
+                <dt>Name</dt>
+                <dd>{session.user.name}</dd>
+              </div>
+              <div>
+                <dt>Email</dt>
+                <dd>{session.user.email}</dd>
+              </div>
+            </dl>
+            <div className="account-gate-actions">
+              <button
+                type="button"
+                className="mp-secondary"
+                onClick={signOut}
+                disabled={signingOut}
+              >
+                {signingOut ? "Signing out…" : "Sign out"}
+              </button>
             </div>
-            <div>
-              <dt>Email</dt>
-              <dd>{session.user.email}</dd>
-            </div>
-          </dl>
+            {signOutError && (
+              <p className="mp-error" role="alert">
+                {signOutError}
+              </p>
+            )}
+          </>
         ) : error ? (
           <p role="alert">Could not load your account. Please try again.</p>
         ) : (
@@ -90,7 +131,7 @@ export default function ProfilePage() {
                   onChange={() => setAccent(color)}
                 />
                 <span className={`swatch swatch-${color}`} aria-hidden="true" />
-                {color}
+                {color === "graphite" ? "Cobalt" : color}
               </label>
             ))}
           </div>
