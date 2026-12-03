@@ -189,6 +189,9 @@ try {
     assert.equal(profile.rating, 1016);
     assert.equal(profile.races, 1);
     assert.equal(profile.wins, 1);
+    assert.equal(profile.recentRaces.length, 1);
+    assert.equal(profile.recentRaces[0].change, winner.ratingChange);
+    assert.equal(profile.recentRaces[0].rating, winner.ratingAfter);
     assert.equal(profile.provisional, true);
     const history = await fetch(`${base}/api/lobbies/${lobby.id}/races`, {
       headers: { Cookie: host.cookies, Origin: origin },

@@ -368,8 +368,10 @@ export default function LobbyPage() {
             <div className="mp-room-heading">
               <div>
                 <div className="eyebrow">
-                  PRIVATE ROOM /{" "}
-                  {lobby.rated ? "RANKED · RATING AT STAKE" : "FRIENDLY RACE"}
+                  {lobby.visibility === "public"
+                    ? "PUBLIC ROOM"
+                    : "PRIVATE ROOM"}{" "}
+                  / {lobby.rated ? "RANKED RACE" : "FRIENDLY RACE"}
                 </div>
                 <h1>{lobby.name}</h1>
               </div>
@@ -383,7 +385,7 @@ export default function LobbyPage() {
                 {!race && !results && (
                   <section className="mp-panel mp-waiting">
                     <span className="mp-overline">THE STARTING LINE</span>
-                    <h2>Good company. Great competition.</h2>
+                    <h2>Starting grid</h2>
                     <p>
                       Share the room code, wait for your friends, then ready up.
                     </p>

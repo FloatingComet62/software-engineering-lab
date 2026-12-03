@@ -1,5 +1,6 @@
 "use client";
 
+import { Trophy } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { type ApiErrorBody, api } from "@/lib/api";
@@ -12,17 +13,24 @@ type Rating = {
   provisional: boolean;
   placementRemaining: number;
 };
+type RatedRun = {
+  raceId: string;
+  date: number;
+  rating: number;
+  change: number;
+};
+type Profile = Rating & { recentRaces?: RatedRun[] };
 type Leader = Rating & { rank: number; userId: string; name: string };
 
 export default function ProgressPage() {
-  const [profile, setProfile] = useState<Rating | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
   const [leaders, setLeaders] = useState<Leader[]>([]);
   const [error, setError] = useState<Partial<ApiErrorBody> | null>(null);
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
     Promise.all([
-      api<{ profile: Rating }>("/profile", { signal }),
+      api<{ profile: Profile }>("/profile", { signal }),
       api<{ players: Leader[] }>("/profile/leaderboard", { signal }),
     ])
       .then(([data, board]) => {
@@ -37,7 +45,15 @@ export default function ProgressPage() {
   }, []);
   return (
     <main className="mp-room account-main">
-      <h1>Your progress</h1>
+      <div className="race-heading">
+        <p className="pit-label">
+          <Trophy size={16} /> RANKED RACING
+        </p>
+        <h1>
+          Standings<span>.</span>
+        </h1>
+        <p className="intro">Track your rating and see who leads the club.</p>
+      </div>
       {error?.code === "unauthorized" ? (
         <section
           className="mp-panel account-gate"
@@ -98,9 +114,44 @@ export default function ProgressPage() {
           <Link href="/multiplayer" className="mp-primary">
             Play a ranked race
           </Link>
+          {Boolean(profile.recentRaces?.length) && (
+            <section className="mp-panel rating-board">
+              <h2>Recent ranked races</h2>
+              <table className="mp-results">
+                <thead>
+                  <tr>
+                    <th scope="col">Played</th>
+                    <th scope="col">Change</th>
+                    <th scope="col">Rating</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {profile.recentRaces?.map((run) => (
+                    <tr key={run.raceId}>
+                      <td>
+                        {new Date(run.date).toLocaleString(undefined, {
+                          dateStyle: "medium",
+                          timeStyle: "short",
+                        })}
+                      </td>
+                      <td
+                        className={
+                          run.change < 0 ? "rating-loss" : "rating-gain"
+                        }
+                      >
+                        {run.change > 0 ? "+" : ""}
+                        {run.change}
+                      </td>
+                      <td>{run.rating}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          )}
           <section className="mp-panel rating-board">
             <span className="mp-overline">THE LEADERBOARD</span>
-            <h2>Meet your next challenge.</h2>
+            <h2>Ranked leaderboard</h2>
             <p>
               Established typists with at least 10 rated races. Updated after
               every ranked race.

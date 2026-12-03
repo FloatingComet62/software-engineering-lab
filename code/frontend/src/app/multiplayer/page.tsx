@@ -1,5 +1,15 @@
 "use client";
 
+import {
+  ArrowUpRight,
+  Flag,
+  Hash,
+  Plus,
+  Radio,
+  RefreshCw,
+  Swords,
+  UsersRound,
+} from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -21,6 +31,15 @@ export default function Multiplayer() {
   const { data: session, isPending } = authClient.useSession();
   const [code, setCode] = useState("");
   const [ranked, setRanked] = useState(false);
+  const [publicRoom, setPublicRoom] = useState(false);
+  const [browse, setBrowse] = useState<{
+    lobbies: LobbySnapshot[];
+    total: number;
+  } | null>(null);
+  const [browseError, setBrowseError] = useState("");
+  const [browseRequest, setBrowseRequest] = useState({ page: 0 });
+  const browsePage = browseRequest.page;
+  const pageSize = 8;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [search, setSearch] = useState<SearchStatus | null>(null);
@@ -114,21 +133,48 @@ export default function Multiplayer() {
     });
   }
 
-  async function enter(join: boolean) {
-    if (!session || roomControlsDisabled || (join && code.length !== 6)) return;
+  useEffect(() => {
+    if (!userId) return;
+    const controller = new AbortController();
+    setBrowseError("");
+    api<{ lobbies: LobbySnapshot[]; total: number }>(
+      `/lobbies?status=in_lobby&limit=${pageSize}&offset=${browseRequest.page * pageSize}`,
+      { signal: controller.signal },
+    )
+      .then((result) => {
+        if (controller.signal.aborted) return;
+        if (browseRequest.page > 0 && result.lobbies.length === 0)
+          setBrowseRequest({ page: browseRequest.page - 1 });
+        else setBrowse(result);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted)
+          setBrowseError(
+            "Could not load public rooms. Try refreshing the list.",
+          );
+      });
+    return () => controller.abort();
+  }, [browseRequest, userId]);
+
+  async function enter(joinCode?: string) {
+    if (
+      !session ||
+      roomControlsDisabled ||
+      (joinCode !== undefined && joinCode.length !== 6)
+    )
+      return;
     setBusy(true);
     setError("");
     try {
       const { lobby } = await api<{ lobby: LobbySnapshot }>(
-        join ? "/lobbies/join" : "/lobbies",
+        joinCode ? "/lobbies/join" : "/lobbies",
         {
           method: "POST",
           body: JSON.stringify(
-            join
-              ? { code }
+            joinCode
+              ? { code: joinCode }
               : {
-                  name: `${session.user.name}'s room`,
-                  visibility: "private",
+                  visibility: publicRoom ? "public" : "private",
                   rated: ranked,
                   maxPlayers: 8,
                   promptLength: "short",
@@ -147,12 +193,18 @@ export default function Multiplayer() {
     }
   }
   return (
-    <main className="mp-entry">
-      <div className="eyebrow">BETTER TOGETHER</div>
-      <h1>
-        A little friendly <span>competition.</span>
-      </h1>
-      <p className="intro">Same words. Same countdown. Your own rhythm.</p>
+    <main className="pit-shell race-shell">
+      <div className="race-heading">
+        <p className="pit-label">
+          <Flag size={16} /> LIVE MULTIPLAYER
+        </p>
+        <h1>
+          Race lobby<span>.</span>
+        </h1>
+        <p className="intro">
+          Find an opponent, host your friends, or join an open room.
+        </p>
+      </div>
       {!session && !isPending && (
         <section
           className="mp-panel account-gate"
@@ -174,6 +226,9 @@ export default function Multiplayer() {
       )}
       <div className="mp-entry-grid">
         <section className="mp-panel mp-matchmaking">
+          <span className="race-card-icon">
+            <Swords size={22} />
+          </span>
           <h2>Ranked matchmaking</h2>
           <p>Race one-on-one against a player with a similar Typing Rating.</p>
           <output>{search && searchMessages[search]}</output>
@@ -200,11 +255,11 @@ export default function Multiplayer() {
           )}
         </section>
         <section className="mp-panel">
+          <span className="race-card-icon">
+            <Plus size={22} />
+          </span>
           <h2>Create a room</h2>
-          <p>
-            Create a private room for up to eight players. Share the code and
-            race together.
-          </p>
+          <p>Host a race for up to eight players.</p>
           <label className="mp-ranked-toggle">
             <input
               type="checkbox"
@@ -214,17 +269,29 @@ export default function Multiplayer() {
             />{" "}
             Ranked race <span>affects Typing Rating</span>
           </label>
+          <label className="mp-ranked-toggle">
+            <input
+              type="checkbox"
+              checked={publicRoom}
+              disabled={roomControlsDisabled}
+              onChange={(event) => setPublicRoom(event.target.checked)}
+            />
+            List in public rooms
+          </label>
           <button
             type="button"
             className="mp-primary"
             disabled={roomControlsDisabled}
-            onClick={() => enter(false)}
+            onClick={() => enter()}
           >
             {busy ? "Connecting…" : "Create a room"}
           </button>
         </section>
         <section className="mp-panel">
-          <h2>Join a room</h2>
+          <span className="race-card-icon">
+            <Hash size={22} />
+          </span>
+          <h2>Join by code</h2>
           <p>
             Have an invite? Enter the six-character room code to join your
             friends.
@@ -232,7 +299,7 @@ export default function Multiplayer() {
           <form
             onSubmit={(event) => {
               event.preventDefault();
-              void enter(true);
+              void enter(code);
             }}
           >
             <label className="sr-only" htmlFor="room-code">
@@ -269,9 +336,88 @@ export default function Multiplayer() {
           {error}
         </p>
       )}
-      <p className="keyboard-hint">
-        ready up · race the same passage · climb the standings · do it again
-      </p>
+      {session && (
+        <section
+          className="mp-panel public-rooms"
+          aria-labelledby="public-rooms-title"
+        >
+          <div className="public-heading">
+            <h2 id="public-rooms-title">
+              <Radio size={19} /> Public rooms{" "}
+              {browse && <small>{browse.total}</small>}
+            </h2>
+            <button
+              className="mp-secondary"
+              type="button"
+              onClick={() => setBrowseRequest({ page: browsePage })}
+            >
+              <RefreshCw size={14} /> Refresh rooms
+            </button>
+          </div>
+          {browseError && (
+            <p className="mp-error" role="alert">
+              {browseError}
+            </p>
+          )}
+          {!browse && !browseError && <output>Loading rooms…</output>}
+          {browse &&
+            (browse.lobbies.length ? (
+              <ul className="public-room-list">
+                {browse.lobbies.map((room) => (
+                  <li key={room.id}>
+                    <span>
+                      <strong>{room.name}</strong>
+                      <small className="mp-muted">
+                        {room.rated ? "Ranked" : "Casual"} · {room.promptLength}{" "}
+                        passage
+                      </small>
+                    </span>
+                    <span className="room-capacity">
+                      <UsersRound size={15} /> {room.playerCount}/
+                      {room.maxPlayers}
+                    </span>
+                    <button
+                      className="mp-secondary"
+                      type="button"
+                      onClick={() => enter(room.code)}
+                      disabled={roomControlsDisabled}
+                    >
+                      {room.playerCount >= room.maxPlayers
+                        ? "Spectate"
+                        : "Join"}{" "}
+                      <ArrowUpRight size={15} />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>
+                No open public rooms right now. Create one to get a race
+                started.
+              </p>
+            ))}
+          {browse && (browsePage > 0 || browse.total > pageSize) && (
+            <div className="room-pagination">
+              <button
+                className="mp-secondary"
+                type="button"
+                onClick={() => setBrowseRequest({ page: browsePage - 1 })}
+                disabled={browsePage === 0}
+              >
+                Previous
+              </button>
+              <button
+                className="mp-secondary"
+                type="button"
+                onClick={() => setBrowseRequest({ page: browsePage + 1 })}
+                disabled={(browsePage + 1) * pageSize >= browse.total}
+              >
+                Next
+              </button>
+            </div>
+          )}
+        </section>
+      )}
     </main>
   );
 }
