@@ -1,4 +1,4 @@
-import { getRating, leaderboard } from "../rating/repo";
+import { getRating, leaderboard, recentRatingChanges } from "../rating/repo";
 import { Hono } from "hono";
 import { type AppEnv, requireAuth } from "../lib/session";
 import * as repo from "./repo";
@@ -17,6 +17,7 @@ profileRoutes.get("/", (c) => {
 			email: row.email,
 			bestScore: row.best_score,
 			...getRating(c.get("user").id),
+      recentRaces: recentRatingChanges(c.get("user").id),
 		},
 	});
 });

@@ -4,7 +4,7 @@ test("rating ledger is idempotent, persistent, provisional and excludes flagged 
 	// A separate process avoids sharing the application DB/config with other tests.
 	const modulePath = `${import.meta.dir}/repo.ts`;
 	const source = `
-    import { applyRatings, getRating, leaderboard, resultRating } from ${JSON.stringify(modulePath)};
+    import { applyRatings, getRating, leaderboard, resultRating, recentRatingChanges } from ${JSON.stringify(modulePath)};
     import assert from "node:assert/strict";
     const result = (userId, position) => ({ userId, displayName: userId, position, wpm: 60, accuracy: 1, correctChars: 100, durationMs: 20000, finished: true, flags: [] });
     const results = [result("a", 1), result("b", 2)];
@@ -24,6 +24,11 @@ test("rating ledger is idempotent, persistent, provisional and excludes flagged 
     assert.equal(getRating("a").wins, 10);
     assert.equal(leaderboard().length, 2);
     assert.equal(leaderboard()[0].userId, "a");
+    assert.equal(recentRatingChanges("a").length, 10);
+    assert.equal(recentRatingChanges("a")[0].raceId, "race-8");
+    assert.equal(recentRatingChanges("a")[0].rating, getRating("a").rating);
+    assert.equal(recentRatingChanges("b").at(-1).change, -16);
+    assert.deepEqual(recentRatingChanges("unknown"), []);
     assert.equal(getRating("a").rating + getRating("b").rating, 2000);
   `;
 	const child = Bun.spawnSync([process.execPath, "-e", source], {
