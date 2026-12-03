@@ -49,3 +49,4 @@ The source links show where the code came from.
 - Add the shared typing surface and keyboard shortcuts. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/c844158adc30dbe373d7e86f23ab81c02367949f>)
 - Build the daily challenge and UTC standings screen. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/c844158adc30dbe373d7e86f23ab81c02367949f>)
 - Update room discovery and live race panels. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/0db658c1a5414c2e8633e6024fcd1de00d8674b3>)
+- Add motion dependencies and the interactive keyboard landing page. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/c5022ff52d14780bee40546eb8b250e4d11fe54e>)
