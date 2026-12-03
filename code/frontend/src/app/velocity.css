@@ -1,0 +1,744 @@
+.site-header {
+  border-bottom: 1px solid var(--border);
+}
+.site-nav,
+.pit-shell,
+.site-footer {
+  width: min(1240px, calc(100% - 80px));
+  margin-inline: auto;
+}
+.site-nav {
+  min-height: 72px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+}
+.brand,
+.nav-links,
+.nav-actions {
+  display: flex;
+  align-items: center;
+}
+.brand {
+  justify-self: start;
+  gap: 10px;
+  white-space: nowrap;
+  font: 800 25px / 0.95 var(--font-display);
+  letter-spacing: 0.02em;
+}
+.brand-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  color: var(--on-accent);
+  background: var(--accent);
+}
+.brand-dot {
+  color: var(--accent);
+}
+.nav-links,
+.nav-actions {
+  gap: 5px;
+}
+.nav-actions {
+  justify-self: end;
+  gap: 8px;
+}
+.nav-links a,
+.nav-actions :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 39px;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 550;
+  border-radius: 6px;
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+.nav-links a {
+  padding-inline: 13px;
+  white-space: nowrap;
+}
+.nav-actions :is(a, button) {
+  width: 39px;
+  border: 1px solid var(--border);
+}
+.site-nav :is(a, button):not(.brand):is(:hover, [aria-current]) {
+  color: var(--accent);
+  background: var(--soft);
+}
+
+.pit-shell {
+  flex: 1;
+  padding: 29px 0 48px;
+}
+.pit-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font: 550 11px / 1.4 var(--font-geist-mono);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.practice-deck {
+  margin-top: 34px;
+  scroll-margin-top: 16px;
+}
+.deck-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.deck-heading h2 {
+  margin: 1px 0 0;
+  font: 800 43px / 0.98 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+}
+.practice-language {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.practice-grid,
+.pit-shortcuts {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(218px, 1fr);
+  gap: 13px;
+}
+.practice-console,
+.telemetry {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.practice-console:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+.console-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 9px 13px;
+  border-bottom: 1px solid var(--border);
+}
+.console-toolbar fieldset {
+  display: flex;
+  gap: 3px;
+  min-width: 0;
+}
+.console-modes {
+  padding-right: 13px;
+  border-right: 1px solid var(--border);
+}
+.console-toolbar button,
+.console-footer button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  gap: 6px;
+  padding-inline: 10px;
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.console-options button {
+  min-width: 33px;
+  font-family: var(--font-geist-mono);
+}
+.console-toolbar button:is(:hover, [aria-pressed="true"]),
+.console-footer button:hover {
+  color: var(--accent);
+  background: var(--soft);
+}
+.console-toolbar button[aria-pressed="true"] {
+  font-weight: 650;
+}
+.console-track {
+  position: relative;
+  padding: 14px 21px 10px;
+}
+.console-progress {
+  position: absolute;
+  top: -1px;
+  inset-inline: 0;
+  height: 2px;
+  transform-origin: left;
+  background: var(--accent);
+}
+.console-status,
+.console-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.console-status .pit-label {
+  color: var(--muted);
+}
+.track-lamp {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 38%, transparent);
+}
+.console-clock {
+  color: var(--accent);
+  font: 550 24px / 1 var(--font-geist-mono);
+}
+.console-clock span {
+  margin-left: 3px;
+  font-size: 12px;
+}
+.pit-input {
+  margin: 13px 0 11px;
+}
+.pit-passage {
+  position: relative;
+  font-size: clamp(18px, 2vw, 25px);
+  line-height: 1.55;
+  height: 4.65em;
+  overflow: hidden;
+  padding-left: 3px;
+}
+.pit-input:focus-within .caret::before {
+  box-shadow: 0 0 8px var(--accent);
+}
+.pit-input .caret::before {
+  top: 0.15em;
+  height: 0.94em;
+}
+.pit-input .caret-end::before {
+  left: auto;
+  right: -2px;
+}
+.pit-input:not(:focus-within) .caret::before {
+  opacity: 0.55;
+  animation: none;
+}
+.console-footer {
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+.console-footer kbd {
+  margin-right: 3px;
+  padding: 2px 5px;
+  background: var(--raised);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: 500 10px var(--font-geist-mono);
+}
+.telemetry {
+  padding: 16px 17px;
+}
+.telemetry h3 {
+  margin: 0 0 7px;
+}
+.telemetry dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  border-bottom: 1px solid var(--border);
+  padding-block: 10px;
+}
+.telemetry dl > div:last-child {
+  border: 0;
+}
+.telemetry dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+.telemetry dd {
+  margin: 0;
+  font: 800 34px / 0.95 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.telemetry dd small {
+  color: var(--muted);
+  font: 500 10px var(--font-geist-mono);
+}
+.pit-shortcuts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 13px;
+}
+.pit-shortcuts a {
+  display: block;
+  min-width: 0;
+  border-radius: 9px;
+  perspective: 800px;
+}
+.shortcut-panel {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 76px;
+  padding: 12px 15px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition:
+    background 0.18s,
+    border-color 0.18s;
+}
+.shortcut-panel::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--shortcut-ink, var(--accent));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.24s ease-out;
+}
+.pit-shortcuts a[href="/multiplayer"] {
+  --shortcut-ink: var(--wine);
+}
+.pit-shortcuts a:is(:focus-visible, :active) .shortcut-panel,
+.pit-shortcuts a:hover .shortcut-panel {
+  border-color: var(--shortcut-ink, var(--accent));
+  background: color-mix(
+    in srgb,
+    var(--shortcut-ink, var(--accent)) 5%,
+    var(--surface)
+  );
+  box-shadow: 0 6px 15px -8px
+    color-mix(in srgb, var(--shortcut-ink, var(--accent)) 55%, transparent);
+}
+.pit-shortcuts a:is(:hover, :focus-visible, :active) .shortcut-panel::after {
+  transform: scaleX(1);
+}
+
+.pit-shortcuts :is(strong, small) {
+  display: block;
+}
+.pit-shortcuts strong {
+  font-size: 14px;
+}
+.pit-shortcuts small {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.shortcut-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: color-mix(
+    in srgb,
+    var(--shortcut-ink, var(--accent)) 9%,
+    var(--surface)
+  );
+  color: var(--shortcut-ink, var(--accent));
+}
+.shortcut-arrow {
+  color: var(--muted);
+}
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 0 22px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+.site-footer a:first-child {
+  font: 800 17px / 1 var(--font-display);
+  letter-spacing: 0.07em;
+}
+.site-footer :is(a:hover, span) {
+  color: var(--accent);
+}
+
+@media (max-width: 860px) {
+  .site-nav,
+  .pit-shell,
+  .site-footer {
+    width: calc(100% - 40px);
+  }
+}
+@media (max-width: 650px) {
+  .site-nav {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 10px;
+    padding: 12px 0 8px;
+  }
+  .nav-links {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    gap: 2px;
+    justify-content: space-between;
+  }
+  .nav-links a {
+    font-size: 11px;
+    gap: 5px;
+    min-height: 36px;
+    padding-inline: 7px;
+  }
+  .nav-links svg {
+    width: 13px;
+  }
+  .pit-shell {
+    padding-top: 16px;
+  }
+  .practice-deck {
+    margin-top: 25px;
+  }
+  .deck-heading h2 {
+    font-size: 36px;
+  }
+  .practice-grid,
+  .pit-shortcuts {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .console-toolbar {
+    gap: 6px;
+    padding-inline: 6px;
+  }
+  .console-modes {
+    padding-right: 6px;
+  }
+  .console-toolbar button {
+    min-width: 0;
+    padding-inline: 7px;
+  }
+  .console-track {
+    padding-inline: 14px;
+  }
+  .telemetry dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .telemetry dl > div {
+    flex-direction: column;
+    align-items: start;
+    gap: 5px;
+    border: 0;
+    padding-bottom: 1px;
+  }
+  .telemetry dl > div + div {
+    border-left: 1px solid var(--border);
+    padding-inline-start: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typing-app *,
+  .typing-app *::before,
+  .typing-app *::after {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}
+
+.race-shell {
+  width: min(1130px, calc(100% - 80px));
+  padding-top: 48px;
+}
+.race-heading {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 29px 32px 34px;
+  margin-bottom: 22px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: linear-gradient(116deg, var(--surface) 50%, var(--soft));
+}
+.race-heading::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  width: 360px;
+  inset: 0 -20px 0 auto;
+  opacity: 0.26;
+  background: repeating-linear-gradient(
+    129deg,
+    transparent 0 20px,
+    var(--accent) 20px 21px,
+    transparent 21px 37px
+  );
+  mask-image: linear-gradient(90deg, transparent, black);
+}
+.race-heading h1 {
+  margin: 4px 0 7px;
+  font-size: clamp(51px, 7vw, 92px);
+  line-height: 0.94;
+}
+.race-heading h1 span {
+  color: var(--accent);
+}
+.race-heading .intro {
+  max-width: 55ch;
+}
+.race-shell .mp-entry-grid,
+.daily-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.race-shell .mp-entry-grid > section {
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  grid-column: auto;
+  padding: 22px;
+}
+.race-card-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  margin-bottom: 11px;
+  color: var(--accent);
+  border-radius: 6px;
+  background: var(--soft);
+}
+.mp-panel,
+.auth-card {
+  border-radius: 8px;
+}
+.race-shell .mp-panel h2,
+.rating-board h2,
+.profile-panel h2,
+.mp-waiting h2 {
+  font: 800 30px / 0.95 var(--font-display);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.race-shell .mp-panel p.pit-label {
+  color: var(--accent);
+  font: 550 11px / 1.4 var(--font-geist-mono);
+}
+.race-shell .mp-matchmaking {
+  background: linear-gradient(135deg, var(--soft), var(--surface) 67%);
+}
+.race-shell .mp-matchmaking output {
+  display: block;
+  flex: 1;
+  color: var(--accent);
+}
+.race-shell .mp-ranked-toggle {
+  margin: 9px 0;
+}
+.race-shell .mp-join {
+  max-width: 100%;
+}
+.race-shell .mp-panel > .mp-primary {
+  margin-top: 12px;
+}
+.mp-primary,
+.mp-secondary {
+  gap: 7px;
+}
+.mp-secondary:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.mp-overline {
+  color: var(--muted);
+}
+.public-heading,
+.room-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.public-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 0;
+}
+.public-heading h2 svg {
+  color: var(--accent);
+}
+.public-heading small {
+  font: 500 12px / 1 var(--font-geist-mono);
+  color: var(--muted);
+}
+.public-room-list {
+  margin-top: 14px;
+}
+.public-room-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 14px;
+  align-items: center;
+  padding: 11px 0;
+  border-top: 1px solid var(--border);
+}
+.public-room-list li > span:first-child {
+  overflow-wrap: anywhere;
+}
+.public-room-list small {
+  display: block;
+  text-transform: capitalize;
+}
+.room-capacity {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+  font: 500 12px var(--font-geist-mono);
+  white-space: nowrap;
+}
+.room-pagination {
+  margin-top: 9px;
+}
+.daily-grid {
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+}
+.daily-track-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.daily-track h2,
+.daily-board h2 {
+  margin: 9px 0;
+}
+.daily-track :is(.mp-primary, .mp-secondary) + .mp-secondary {
+  margin-left: 8px;
+}
+.daily-result,
+.daily-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.daily-result > span {
+  min-width: 116px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.daily-result strong {
+  display: block;
+  color: var(--accent);
+  font: 800 49px / 1 var(--font-display);
+}
+.daily-board .mp-results {
+  margin-bottom: 0;
+}
+.daily-board .mp-results td:nth-child(2) {
+  overflow-wrap: anywhere;
+}
+.account-main {
+  flex: 1;
+}
+.account-main .race-heading {
+  margin-bottom: 18px;
+}
+.auth-main {
+  margin-top: 65px;
+}
+.auth-card {
+  border-top: 3px solid var(--accent);
+}
+.auth-card h1 {
+  font-size: 44px;
+}
+.mp-avatar {
+  color: var(--foreground);
+}
+.mp-code small {
+  color: var(--muted);
+}
+.mp-room-heading h1 {
+  font-size: clamp(34px, 5vw, 60px);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 860px) {
+  .race-shell {
+    width: calc(100% - 40px);
+  }
+  .race-shell .mp-entry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .race-shell .mp-matchmaking {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 650px) {
+  .race-shell {
+    padding-top: 20px;
+  }
+  .race-heading {
+    padding: 23px 18px;
+  }
+  .race-shell .mp-entry-grid,
+  .daily-grid {
+    grid-template-columns: 1fr;
+  }
+  .public-room-list li {
+    gap: 8px;
+  }
+  .public-rooms .mp-secondary {
+    padding-inline: 8px;
+  }
+  .mp-room-heading h1 {
+    font-size: 33px;
+  }
+}
+
+@media (max-width: 360px) {
+  .nav-links svg {
+    display: none;
+  }
+}
+
+.shortcut-icon {
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  border-bottom-width: 2px;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, white 28%, transparent);
+}
+.shortcut-arrow,
+.shortcut-arrow > span {
+  position: relative;
+  display: block;
+  width: 17px;
+  height: 17px;
+}
+.shortcut-arrow {
+  overflow: hidden;
+}
+.shortcut-arrow svg + svg {
+  position: absolute;
+  left: -20px;
+  top: 20px;
+  color: var(--shortcut-ink, var(--accent));
+}

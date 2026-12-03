@@ -58,3 +58,4 @@ The source links show where the code came from.
 
 - Add pace charts and the replay view for solo practice. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/c844158adc30dbe373d7e86f23ab81c02367949f>)
 - Update profile history and rating standings. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/0db658c1a5414c2e8633e6024fcd1de00d8674b3>)
+- Polish saved appearance, navigation, and race panel styling. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/c5022ff52d14780bee40546eb8b250e4d11fe54e>)

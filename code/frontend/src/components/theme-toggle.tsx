@@ -1,5 +1,6 @@
 "use client";
 
+import { Moon, Sun } from "lucide-react";
 import { setAppearance, useAppearance } from "@/lib/appearance";
 
 export default function ThemeToggle() {
@@ -15,12 +16,11 @@ export default function ThemeToggle() {
       title={label}
       onClick={() => setAppearance(next)}
     >
-      <span className="appearance-icon" aria-hidden="true">
-        {light ? "☾" : "☀"}
-      </span>
-      <span className="appearance-toggle-label">
-        {light ? "Dark mode" : "Light mode"}
-      </span>
+      {light ? (
+        <Moon size={18} aria-hidden="true" />
+      ) : (
+        <Sun size={18} aria-hidden="true" />
+      )}
     </button>
   );
 }

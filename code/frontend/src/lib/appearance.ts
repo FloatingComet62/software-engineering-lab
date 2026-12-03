@@ -15,7 +15,7 @@ function subscribe(update: () => void) {
     if (event.storageArea !== window.localStorage) return;
     const root = document.documentElement;
     if (event.key === storageKeys.appearance || event.key === null) {
-      root.dataset.appearance = event.newValue === "light" ? "light" : "dark";
+      root.dataset.appearance = event.newValue === "dark" ? "dark" : "light";
     }
     if (event.key === storageKeys.accent || event.key === null) {
       root.dataset.accent = event.newValue ?? "graphite";
@@ -53,10 +53,8 @@ export function useAppearance() {
   return useSyncExternalStore<Appearance>(
     subscribe,
     () =>
-      document.documentElement.dataset.appearance === "light"
-        ? "light"
-        : "dark",
-    () => "dark",
+      document.documentElement.dataset.appearance === "dark" ? "dark" : "light",
+    () => "light",
   );
 }
 
