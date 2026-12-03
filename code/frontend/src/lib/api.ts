@@ -1,5 +1,5 @@
 export const BACKEND_URL =
-  process.env.NEXT_PUBLIC_BACKEND_URL ?? "http://localhost:8787";
+  process.env.NEXT_PUBLIC_BACKEND_URL ?? "";
 
 export type MemberRole = "host" | "player" | "spectator";
 

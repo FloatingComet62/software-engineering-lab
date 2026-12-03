@@ -19,6 +19,7 @@ const frontendUrls = (process.env.FRONTEND_URL ?? "http://localhost:3000")
 
 export const config = {
   port: int(process.env.PORT, 8787),
+  seeding: process.env.SEEDING === "true",
   authFile: process.env.AUTH_DB_PATH ?? "./auth.db",
 
   /** Every allowed browser origin (CORS + better-auth trusted origins). */

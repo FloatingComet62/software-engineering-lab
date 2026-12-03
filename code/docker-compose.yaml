@@ -1,18 +1,46 @@
 services:
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "5832:5832"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - frontend
+      - backend
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: frontend
+      dockerfile: Dockerfile
+    environment:
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+    expose:
+      - "3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
   backend:
     build:
       context: backend
       dockerfile: Dockerfile
-    ports:
-      - "4822:8080"
     environment:
-      FRONTEND_URL: "https://iseeitype.aarghrai.com,http://localhost:3000"
+      FRONTEND_URL: "${PUBLIC_URL:-http://localhost:5832}"
       PORT: 8080
-      APP_DB_PATH: "./data/app.db"
-      AUTH_DB_PATH: "./data/auth.db"
+      APP_DB_PATH: ./data/app.db
+      AUTH_DB_PATH: ./data/auth.db
       MIN_PLAYERS_TO_START: 2
+      SEEDING: "true"
+      BETTER_AUTH_SECRET: "${BETTER_AUTH_SECRET:?Set BETTER_AUTH_SECRET in the environment}"
+      BETTER_AUTH_URL: "${PUBLIC_URL:-http://localhost:5832}"
     volumes:
       - backend_data:/usr/src/app/data
+    expose:
+      - "8080"
     restart: unless-stopped
+
 volumes:
   backend_data:
