@@ -6,6 +6,7 @@ import { ApiError, replyWith } from "../lib/errors";
 import { getSessionUser } from "../lib/session";
 import * as lobbyRepo from "../lobby/repo";
 import * as lobbyService from "../lobby/service";
+import { createMatchmakingQueue } from "../matchmaking/queue";
 import { raceManager } from "../race/manager";
 import {
   type ClientToServerEvents,
@@ -23,7 +24,7 @@ export type RealtimeServer = Server<
   SocketData
 >;
 
-type RealtimeSocket = Socket<
+export type RealtimeSocket = Socket<
   ClientToServerEvents,
   ServerToClientEvents,
   InterServerEvents,
@@ -129,7 +130,11 @@ export function createRealtime() {
     next();
   });
 
-  io.on("connection", (socket) => registerHandlers(io, socket));
+  const registerMatchmaking = createMatchmakingQueue();
+  io.on("connection", (socket) => {
+    registerMatchmaking(socket);
+    registerHandlers(io, socket);
+  });
 
   return { io, engine };
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
-import ThemeToggle from "@/components/theme-toggle";
+import SiteHeader from "@/components/site-header";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,13 +27,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        <Script
-          id="appearance-init"
-          strategy="beforeInteractive"
-        >{`try { document.documentElement.dataset.appearance = localStorage.getItem("iseeitype-appearance") === "light" ? "light" : "dark"; } catch {}`}</Script>
+      <body className="typing-app">
+        <Script id="appearance-init" strategy="beforeInteractive">{`try {
+          const root = document.documentElement;
+          root.dataset.appearance = localStorage.getItem("iseeitype-appearance") === "light" ? "light" : "dark";
+          root.dataset.accent = localStorage.getItem("iseeitype-accent") ?? "graphite";
+        } catch {}`}</Script>
+        <SiteHeader />
         {children}
-        <ThemeToggle />
       </body>
     </html>
   );

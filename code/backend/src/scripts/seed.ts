@@ -9,7 +9,7 @@ import { generateUniqueCode } from "../lobby/repo";
 
 const USER_COUNT = 16;
 const RACE_COUNT = 100;
-const DEMO_PASSWORD = "demo";
+const DEMO_PASSWORD = "demodemo";
 const INITIAL_PASSWORD = "TemporarySeedPassword123!";
 const marker = "demo-users-races-v1";
 

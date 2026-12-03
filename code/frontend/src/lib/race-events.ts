@@ -139,6 +139,8 @@ export type LobbyEventPayload =
 /* ------------------------------------------------------ server -> client  */
 
 export type ServerToClientEvents = {
+  "matchmaking:matched": (payload: { lobbyId: string }) => void;
+
   /** Authoritative lobby state. Replace local state with this, never merge. */
   "lobby:state": (snapshot: LobbySnapshot) => void;
   "lobby:event": (payload: LobbyEventPayload) => void;
@@ -163,6 +165,15 @@ export type ServerToClientEvents = {
 /* ------------------------------------------------------ client -> server  */
 
 export type ClientToServerEvents = {
+  "matchmaking:join": (
+    payload: null,
+    ack: Ack<{ lobbyId: string | null }>,
+  ) => void;
+  "matchmaking:cancel": (
+    payload: null,
+    ack: Ack<{ lobbyId: string | null }>,
+  ) => void;
+
   /** Enter a lobby room. Also joins the lobby if you are not a member yet. */
   "lobby:join": (
     payload: { lobbyId: string },

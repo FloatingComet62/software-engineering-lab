@@ -339,29 +339,26 @@ export default function LobbyPage() {
     }
   }
   return (
-    <div className="typing-app">
-      <header className="site-header">
-        <Link href="/" className="brand">
-          i see i type<span className="brand-dot">.</span>
-        </Link>
+    <>
+      <div className="mp-room mp-room-tools">
         <span className={`mp-connection ${online ? "connected" : ""}`}>
           {online ? "● connected" : "○ reconnecting"}
         </span>
         <button
           type="button"
-          className="mp-link"
+          className="mp-secondary"
           onClick={async () => {
             await leaveLobby(id).catch(() => {});
             router.push("/multiplayer");
           }}
         >
-          Leave room ↗
+          Leave room
         </button>
-      </header>
+      </div>
       <main className="mp-room">
         {error && (
           <div className="mp-error" role="alert">
-            {error} <Link href="/login">Sign in</Link>
+            {error} <Link href="/login">Log in</Link>
           </div>
         )}
         {!lobby ? (
@@ -410,7 +407,7 @@ export default function LobbyPage() {
                           disabled={!canStart}
                           onClick={() => command("start")}
                         >
-                          Start race →
+                          Start race
                         </button>
                       ) : me?.role !== "spectator" ? (
                         <button
@@ -421,7 +418,7 @@ export default function LobbyPage() {
                           }
                           onClick={() => command("ready")}
                         >
-                          {me?.isReady ? "Unready" : "I’m ready →"}
+                          {me?.isReady ? "Unready" : "I’m ready"}
                         </button>
                       ) : (
                         <span className="intro">
@@ -578,7 +575,7 @@ export default function LobbyPage() {
                         className="mp-primary"
                         onClick={() => setResults(null)}
                       >
-                        Back to starting line →
+                        Back to starting line
                       </button>
                     ) : (
                       <p className="keyboard-hint">
@@ -658,6 +655,6 @@ export default function LobbyPage() {
           </>
         )}
       </main>
-    </div>
+    </>
   );
 }

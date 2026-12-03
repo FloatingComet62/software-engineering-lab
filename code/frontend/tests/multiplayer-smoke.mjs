@@ -34,6 +34,10 @@ async function account(name) {
     .getSetCookie()
     .map((cookie) => cookie.split(";")[0])
     .join("; ");
+  const socket = await connect(cookies);
+  return { socket, cookies, user: (await response.json()).user };
+}
+async function connect(cookies) {
   const socket = io(base, {
     transports: ["websocket"],
     extraHeaders: { Cookie: cookies, Origin: origin },
@@ -43,7 +47,7 @@ async function account(name) {
   const connected = once(socket, "connect");
   socket.connect();
   await connected;
-  return { socket, cookies, user: (await response.json()).user };
+  return socket;
 }
 async function request(client, path, body) {
   const response = await fetch(`${base}/api${path}`, {
@@ -219,6 +223,64 @@ try {
   console.log("PASS: rematch, ready reset and spectator promotion");
   for (const client of [spectator, player, host])
     await command(client.socket, "lobby:leave", { lobbyId: lobby.id });
+
+  const waiting = { ok: true, data: { lobbyId: null } };
+  assert.deepEqual(
+    await command(host.socket, "matchmaking:join", null),
+    waiting,
+  );
+  assert.deepEqual(
+    await command(host.socket, "matchmaking:join", null),
+    waiting,
+  );
+  const secondTab = await connect(host.cookies);
+  const duplicate = await command(secondTab, "matchmaking:join", null);
+  assert.equal(duplicate.error.code, "matchmaking_already_active");
+  secondTab.disconnect();
+  assert.deepEqual(
+    await command(host.socket, "matchmaking:cancel", null),
+    waiting,
+  );
+  assert.deepEqual(
+    await command(player.socket, "matchmaking:join", null),
+    waiting,
+  );
+
+  const match = once(player.socket, "matchmaking:matched");
+  const joinedMatch = await command(host.socket, "matchmaking:join", null);
+  assert.ok(joinedMatch.ok && joinedMatch.data.lobbyId);
+  const { lobbyId } = joinedMatch.data;
+  assert.deepEqual(await match, { lobbyId });
+  assert.deepEqual(
+    await command(player.socket, "matchmaking:cancel", null),
+    joinedMatch,
+  );
+  assert.deepEqual(
+    await command(host.socket, "matchmaking:join", null),
+    joinedMatch,
+  );
+  assert.deepEqual(
+    await command(spectator.socket, "matchmaking:join", null),
+    waiting,
+  );
+
+  for (const client of [host, player]) {
+    client.socket.disconnect();
+    const roomSocket = await connect(client.cookies);
+    const matchedLobby = await command(roomSocket, "lobby:join", { lobbyId });
+    assert.ok(matchedLobby.ok);
+    const { snapshot } = matchedLobby.data;
+    assert.equal(snapshot.rated, true);
+    assert.equal(snapshot.maxPlayers, 2);
+    assert.equal(snapshot.visibility, "private");
+    assert.deepEqual(
+      snapshot.members.map((member) => member.userId).sort(),
+      [host.user.id, player.user.id].sort(),
+    );
+  }
+  console.log(
+    "PASS: matchmaking opt-in, cancellation, distinct players and a shared ranked lobby",
+  );
 } finally {
   for (const socket of clients) socket.disconnect();
 }

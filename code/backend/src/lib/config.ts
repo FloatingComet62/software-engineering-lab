@@ -34,6 +34,10 @@ export const config = {
     path: "/socket.io/",
   },
 
+  matchmaking: {
+    maxRatingGap: 100,
+  },
+
   lobby: {
     /** Length of the human-typed join code. */
     codeLength: 6,
