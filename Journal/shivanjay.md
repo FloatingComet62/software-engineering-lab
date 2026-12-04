@@ -60,3 +60,25 @@ The source links show where the code came from.
 
 - Connect conditional Google sign-in to login and signup. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/358da54a1bbb061e39bbd575ed2382a586e6047a>)
 - Update authenticated profile and public room API calls. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/0db658c1a5414c2e8633e6024fcd1de00d8674b3>)
+
+## Recorded contributions
+
+
+### 2026-08-21 to 2026-08-27
+
+- 2026-08-24 — Built the initial profile page. [Commit `9db2e61`](<https://github.com/FloatingComet62/software-engineering-lab/commit/9db2e61a7a582abea4daec27a2f17aa0c4ebf1ae>)
+- 2026-08-26 — Updated the original contributor journal. [Commit `a4b94df`](<https://github.com/FloatingComet62/software-engineering-lab/commit/a4b94dfa9c91c76e136b5b3f82c2b12e4a6bfb2f>)
+- 2026-08-26 — Implemented lobby CRUD and the associated backend configuration. [Commit `fae2270`](<https://github.com/FloatingComet62/software-engineering-lab/commit/fae22703a4ea1021c30376d6d875d02758ed2ccc>)
+
+### 2026-09-04 to 2026-09-10
+
+- 2026-09-08 — Integrated the authentication provider and connected the frontend auth client. [Commit `9ec8674`](<https://github.com/FloatingComet62/software-engineering-lab/commit/9ec86747c2cc24609d00c901d65ae741ed150b18>)
+
+## December follow-up plan
+
+These entries are planned tasks as of 4 December 2026.
+
+- **5–10 December** · Verify email/password and Google sign-in in local and Compose environments.
+- **11–17 December** · Check session handling across reloads, socket reconnections, and sign-out.
+- **18–24 December** · Review guest and signed-in error paths for room entry and daily submissions.
+- **25–31 December** · Record the supported redirect URIs and authentication test results.
