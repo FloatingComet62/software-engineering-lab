@@ -14,7 +14,7 @@ docker compose up -d --build
 ```
 
 
-Open [localhost:3000](http://localhost:5832) and choose a mode on the keyboard. Space opens solo practice and Enter opens multiplayer when focus is on the page. You can practice as a guest.
+Open [localhost:5832](http://localhost:5832) and choose a mode on the keyboard. Space opens solo practice and Enter opens multiplayer when focus is on the page. You can practice as a guest.
 Create an account to post a daily time, join public rooms, or play ranked.
 
-See [Docker deployment](code/DEPLOYMENT.md) for the same-origin setup with Caddy.
+See [Deployment](code/DEPLOYMENT.md) for VPS Deployment
