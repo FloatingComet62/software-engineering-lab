@@ -50,3 +50,33 @@ The source links show where the code came from.
 - Build the daily challenge and UTC standings screen. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/c844158adc30dbe373d7e86f23ab81c02367949f>)
 - Update room discovery and live race panels. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/0db658c1a5414c2e8633e6024fcd1de00d8674b3>)
 - Add motion dependencies and the interactive keyboard landing page. [Source snapshot](<https://github.com/FloatingComet62/software-engineering-lab/commit/c5022ff52d14780bee40546eb8b250e4d11fe54e>)
+
+## Recorded contributions
+
+
+### 2026-08-21 to 2026-08-27
+
+- 2026-08-24 — Added a profile activity heatmap. [Commit `4a51bac`](<https://github.com/FloatingComet62/software-engineering-lab/commit/4a51bac16c2e77c3d381de182ff91ff7856d78c6>)
+
+### 2026-09-04 to 2026-09-10
+
+- 2026-09-05 — Built the frontend login and signup routes and client plumbing. [Commit `f4966bb`](<https://github.com/FloatingComet62/software-engineering-lab/commit/f4966bb45a49612f9fd869d1c0eae9a92ca83d05>)
+- 2026-09-09 — Fixed test and dependency configuration. [Commit `120c521`](<https://github.com/FloatingComet62/software-engineering-lab/commit/120c521e1fe15335dc59198f368e98d4485f24bb>)
+- 2026-09-10 — Updated the original contributor journal. [Commit `5b21868`](<https://github.com/FloatingComet62/software-engineering-lab/commit/5b21868b53a0e4533ef9eecf39eba816c11128d0>)
+
+### 2026-12-04
+
+- 2026-12-04 — Updated multiplayer rooms, profiles, and standings. [Commit `0db658c`](<https://github.com/FloatingComet62/software-engineering-lab/commit/0db658c1a5414c2e8633e6024fcd1de00d8674b3>)
+- 2026-12-04 — Connected the frontend authentication screens to optional Google sign-in. [Commit `358da54`](<https://github.com/FloatingComet62/software-engineering-lab/commit/358da54a1bbb061e39bbd575ed2382a586e6047a>)
+- 2026-12-04 — Added daily scoring, public room discovery, rating history, and Google OAuth support. [Commit `517678e`](<https://github.com/FloatingComet62/software-engineering-lab/commit/517678efbd4729fab55b252d88a05c8edd19c5e5>)
+- 2026-12-04 — Added the interactive keyboard landing page and motion for race panels and navigation. [Commit `c5022ff`](<https://github.com/FloatingComet62/software-engineering-lab/commit/c5022ff52d14780bee40546eb8b250e4d11fe54e>)
+- 2026-12-04 — Built the daily challenge and solo practice with replays and pace charts. [Commit `c844158`](<https://github.com/FloatingComet62/software-engineering-lab/commit/c844158adc30dbe373d7e86f23ab81c02367949f>)
+
+## December follow-up plan
+
+These entries are planned tasks as of 4 December 2026.
+
+- **5–10 December** · Walk through the landing keyboard, solo practice, and daily challenge using keyboard navigation.
+- **11–17 December** · Review race and profile layouts on narrow screens.
+- **18–24 December** · Verify personal-best persistence and practice replay controls.
+- **25–31 December** · Capture the final user flows and update the project README if needed.
